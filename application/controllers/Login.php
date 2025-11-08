@@ -1,13 +1,14 @@
 <?php
-defined ('BASEPATH') OR exit('No direct script access allowed');
-class Login extends CI_Controller {
+defined('BASEPATH') or exit('No direct script access allowed');
+class Login extends CI_Controller
+{
 
     public function __construct()
     {
-        parent ::__construct();
+        parent::__construct();
         $this->load->library('form_validation');
     }
-    
+
     public function index()
     {
         $this->form_validation->set_rules('email', 'email', 'required|trim');
@@ -16,8 +17,8 @@ class Login extends CI_Controller {
         $this->load->view('login/index');
     }
     public function doLogin()
-    {   
-        
+    {
+
         $user = $this->input->post('email');
         $pass = $this->input->post('password');
 
@@ -67,9 +68,9 @@ class Login extends CI_Controller {
         $this->session->sess_destroy();
         redirect(site_url('login'));
     }
-    public function block ()
+    public function block()
     {
-        $data = array (
+        $data = array(
             'user'  => infoLogin(),
             'title' => 'Akses Ditolak'
         );
